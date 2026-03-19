@@ -1,0 +1,10 @@
+[project]
+name = "python-study-prototype"
+version = "0.1.0"
+description = "Logging and analysing study time"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pandas>=3.0.1",
+    "rich>=14.3.3",
+]
