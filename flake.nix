@@ -22,7 +22,7 @@
         packages = [
 	pkgs.python313
 	pkgs.uv
-	# pkgs.python313Packages.pandas
+	pkgs.python313Packages.pandas
 	pkgs.python313Packages.playsound
 	# pkgs.python313Packages.rich
 	#          # myPython
