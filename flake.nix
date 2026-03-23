@@ -24,11 +24,13 @@
 	pkgs.uv
 	pkgs.python313Packages.pandas
 	pkgs.python313Packages.playsound
+	pkgs.cowsay
 	# pkgs.python313Packages.rich
 	#          # myPython
         ];
         shellHook = ''
-          python --version
+          saus=$(python --version)
+	  cowthink $saus
         '';
       };
     };
