@@ -1,8 +1,6 @@
 import pandas as pd
 import datetime
 
-from pandas.core.api import DataFrame
-from pandas.errors import EmptyDataError
 class Sessie:
     vak :str
     sessie_id :int
@@ -10,6 +8,7 @@ class Sessie:
     tijdsduur_min :int
     beschrijving :str
     vak_df: pd.DataFrame
+    werk_map: str = "./"
 
     def __init__(self, start_tijd :datetime.datetime, tijdsduur_min :int, vak :str, beschrijving :str):
         self.start_tijd = start_tijd
@@ -18,17 +17,17 @@ class Sessie:
         self.beschrijving = beschrijving
         self.sessie_id = hash(str(start_tijd) + beschrijving)
         try:
-            self.vak_df = pd.read_csv((vak) + ".csv")
+            self.vak_df = pd.read_csv((self.werk_map + self.vak) + "_sessie.csv")
         except FileNotFoundError:
             print("creating new file")
-            open(vak + ".csv", "w")
+            open(vak + "_sessie.csv", "w")
             print("initialzing headers...")
             self.vak_df = self._new_dataFrame()
-            self.vak_df.to_csv((self.vak+".csv"), index=False)
+            self.vak_df.to_csv((self.werk_map + self.vak + "_sessie.csv"), index=False)
         except EmptyDataError:
             print("initialzing headers...")
             self.vak_df = self._new_dataFrame()
-            self.vak_df.to_csv((self.vak+".csv"), index=False)
+            self.vak_df.to_csv((self.werk_map + self.vak + "_sessie.csv"), index=False)
 
     def __str__(self):
         start_tijd = self.start_tijd.strftime("%H:%M:%S - %d/%m/%y")
@@ -47,11 +46,11 @@ class Sessie:
 
     def to_csv(self):
         # kijk als de sessie al in de csv staat (in dat geval update de sessie)
-        sessie_bestaat_mask = self.vak_df["start_tijd"] == self.sessie_id
+        sessie_bestaat_mask = self.vak_df["sessie_id"] == self.sessie_id
         if sessie_bestaat_mask.any():
             index = sessie_bestaat_mask[sessie_bestaat_mask].index
-            self.vak_df[index] = [self.sessie_id] + [self.tijdsduur_min] + [self.beschrijving]
+            self.vak_df[index] = [self.sessie_id] + [self.start_tijd] + [self.tijdsduur_min] + [self.beschrijving]
         else:
             nieuwe_data = self._new_dataFrame()
             self.vak_df = pd.concat([self.vak_df,nieuwe_data], ignore_index=True)
-        self.vak_df.to_csv((self.vak+".csv"), index=False)
+        self.vak_df.to_csv((self.werk_map + self.vak + "_sessie.csv"), index=False)
